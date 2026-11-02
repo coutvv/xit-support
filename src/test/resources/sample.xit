@@ -1,0 +1,34 @@
+title
+[ ] todo #hashtag last
+[ ] todo_#hashtag last
+[x] done #hashtag last
+[@] ongoing #hashtag last
+[~] obsolete #hashtag last
+[?] question #hashtag last
+
+Это title
+[ ] open checkbox
+    continue
+[x] close чекбокс
+    continue
+[@] ongoing чекбокс
+    continue
+[?] question чекбокс
+    continue
+[~] obsolete чекбокс
+    чекбокс
+
+other title
+[ ] checkbox
+
+Валенки ведут куда-то
+[ ] ! Щёки у тебя как 
+[ ] !!! todo
+[ ] ... todo2
+[ ] ..! other
+[ ] with_fake_priority !!!
+[x] !!! other
+[@] ..! other
+[?] ..! other
+[~] ..! other
+[~] .!. wrong_priority
