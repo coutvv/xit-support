@@ -14,6 +14,7 @@ import com.lomovtsev.xitsupport.psi.XitTypes
 
 class XitSyntaxHighlighter : SyntaxHighlighterBase() {
     companion object {
+        val COMMENT = createTextAttributesKey("XIT_COMMENT", DefaultLanguageHighlighterColors.LINE_COMMENT)
         val BAD_CHAR = createTextAttributesKey("XIT_BAD_CHARACTER", HighlighterColors.BAD_CHARACTER)
 
         val ACTIVE_TEXT = createTextAttributesKey("XIT_ACTIVE_TEXT", DefaultLanguageHighlighterColors.CLASS_NAME)
@@ -76,6 +77,7 @@ class XitSyntaxHighlighter : SyntaxHighlighterBase() {
         val OBSOLETE_DUE_DATE = createTextAttributesKey("XIT_OBSOLETE_DUE_DATE", PASSIVE_TEXT)
 
 
+        private val COMMENT_KEYS = arrayOf(COMMENT)
         private val BAD_KEYS = arrayOf(BAD_CHAR)
         private val TITLE_KEYS = arrayOf(TITLE_TEXT)
         private val EMPTY_KEYS = emptyArray<TextAttributesKey>()
@@ -115,6 +117,7 @@ class XitSyntaxHighlighter : SyntaxHighlighterBase() {
     override fun getTokenHighlights(tokenType: IElementType?): Array<TextAttributesKey> {
         return when (tokenType) {
             TokenType.BAD_CHARACTER -> BAD_KEYS
+            XitTypes.COMMENT -> COMMENT_KEYS
 
             XitTypes.TITLE_WORD -> TITLE_KEYS
 

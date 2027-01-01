@@ -11,6 +11,7 @@ import javax.swing.Icon
 class XitColorSettingsPage : ColorSettingsPage {
     private val attributesDescriptors = arrayOf(
         AttributesDescriptor("Bad value", XitSyntaxHighlighter.BAD_CHAR),
+        AttributesDescriptor("Line comment", XitSyntaxHighlighter.COMMENT),
 
         AttributesDescriptor("Active text", XitSyntaxHighlighter.ACTIVE_TEXT),
         AttributesDescriptor("Passive text", XitSyntaxHighlighter.PASSIVE_TEXT),
@@ -67,6 +68,7 @@ class XitColorSettingsPage : ColorSettingsPage {
 
     override fun getDemoText(): String {
         return """
+            // Notes about this list
             [ ] This is an open item
                 Due date -> 2023/01/29
                 Or due date -> 2023

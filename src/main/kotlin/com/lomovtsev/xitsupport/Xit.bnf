@@ -10,6 +10,8 @@
     elementTypeClass="com.lomovtsev.xitsupport.XitElementType"
     tokenTypeClass="com.lomovtsev.xitsupport.XitTokenType"
 
+    tokens = [ COMMENT="regexp://.*" ]
+
 }
 
 xitFile ::= item_*

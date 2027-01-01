@@ -29,7 +29,7 @@ class XitParserDefinition: ParserDefinition {
     }
 
     override fun getCommentTokens(): TokenSet {
-        return TokenSet.EMPTY
+        return XitTokenSets.COMMENTS
     }
 
     override fun getStringLiteralElements(): TokenSet {

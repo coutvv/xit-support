@@ -9,6 +9,35 @@ import java.io.StringReader
 class XitLexerTest {
 
     @Test
+    fun testCommentLinesDoNotSplitTaskGroups() {
+        val input = "Title\r\n// my thoughts\r\n[ ] first\r\n    // #note\r\n[x] next\r\n// end"
+
+        assertTokenEquals(listOf(
+            TITLE_WORD, NEWLINE, COMMENT,
+            OPEN_CHECKBOX, OCH_WORD, NEWLINE, COMMENT,
+            DONE_CHECKBOX, CCH_WORD, NEWLINE, COMMENT,
+        ), readLexTokens(input))
+    }
+
+    @Test
+    fun testLinksAreNotComments() {
+        val input = "https://example.org\n[ ] https://example.org/path//part"
+
+        assertTokenEquals(listOf(
+            TITLE_WORD, NEWLINE, OPEN_CHECKBOX, OCH_WORD,
+        ), readLexTokens(input))
+    }
+
+    @Test
+    fun testRestartInsideTaskDoesNotTurnLinkIntoComment() {
+        val input = "[ ] //example.org/path"
+        val lexer = XitLexer(StringReader(input))
+        lexer.reset(input, 4, input.length, XitLexer.OPEN_CHECKBOX_DESCRIPTION)
+
+        assertTokenEquals(listOf(OCH_WORD), readTokens(lexer))
+    }
+
+    @Test
     fun testXitParsingWithDueDate() {
         val input = """
             title
