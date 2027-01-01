@@ -57,6 +57,13 @@ dueDate = ("-> " {trueword})
 
 
 %%
+// The editor can restart the lexer mid-line, so only match in line-start states.
+<YYINITIAL, OPEN_CHECKBOX_DESCRIPTION_END, CLOSE_CHECKBOX_DESCRIPTION_END,
+ ONGOING_CHECKBOX_DESCRIPTION_END, OBSOLETE_CHECKBOX_DESCRIPTION_END, QUESTION_CHECKBOX_DESCRIPTION_END> {
+    // Include the line break so the comment doesn't end the task group.
+    ^[ \t]*"//"[^\r\n]*{newline}?    { return XitTypes.COMMENT; }
+}
+
 <YYINITIAL> {
     ^{openCheckbox}        {
         yybegin(OPEN_CHECKBOX_DESCRIPTION);
